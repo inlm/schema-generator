@@ -31,7 +31,7 @@ parameters:
 			path: src/ConfigurationFactory.php
 
 		-
-			message: '#^Parameter \#2 \$definition of static method Inlm\\SchemaGenerator\\ConfigurationFactory\:\:createTable\(\) expects array\<string, mixed\>, array given\.$#'
+			message: '#^Parameter \#2 \$definition of static method Inlm\\SchemaGenerator\\ConfigurationFactory\:\:createTable\(\) expects array\<string, mixed\>, array\<mixed, mixed\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/ConfigurationFactory.php
