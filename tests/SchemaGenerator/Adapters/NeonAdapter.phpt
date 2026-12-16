@@ -13,7 +13,7 @@ require __DIR__ . '/../../bootstrap.php';
 define('TEMP_DIR', prepareTempDir());
 $content = "# DON'T EDIT THIS FILE!\n\n" . Neon::encode([
 	'schema' => Test\Schema::createArray(),
-], Neon::BLOCK);
+], blockMode: true);
 $content = rtrim($content) . "\n";
 
 test(function () {

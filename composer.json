@@ -13,8 +13,8 @@
 		{"type": "other", "url": "https://www.janpecha.cz/donate/schema-generator/"}
 	],
 	"require": {
-		"php": "8.0 - 8.4",
-		"nette/neon": "^2.4 || ^3.0",
+		"php": "8.0 - 8.5",
+		"nette/neon": "^3.4 || ^4.0",
 		"nette/utils": "^2.4 || ^3.0 || ^4.0",
 		"czproject/sql-schema": "^3.1",
 		"czproject/sql-generator": "^2.0",

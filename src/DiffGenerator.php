@@ -252,11 +252,11 @@
 			$oldIndexes = [];
 
 			foreach ($old->getIndexes() as $index) {
-				$oldIndexes[$index->getName()] = $index;
+				$oldIndexes[(string) $index->getName()] = $index;
 			}
 
 			foreach ($new->getIndexes() as $index) {
-				$indexName = $index->getName();
+				$indexName = (string) $index->getName();
 
 				if (!isset($oldIndexes[$indexName])) {
 					$updates[] = new Diffs\CreatedTableIndex($new->getName(), $index);
@@ -285,11 +285,11 @@
 			$oldForeignKeys = [];
 
 			foreach ($old->getForeignKeys() as $foreignKey) {
-				$oldForeignKeys[$foreignKey->getName()] = $foreignKey;
+				$oldForeignKeys[(string) $foreignKey->getName()] = $foreignKey;
 			}
 
 			foreach ($new->getForeignKeys() as $foreignKey) {
-				$foreignKeyName = $foreignKey->getName();
+				$foreignKeyName = (string) $foreignKey->getName();
 
 				if (!isset($oldForeignKeys[$foreignKeyName])) {
 					$updates[] = new Diffs\CreatedForeignKey($new->getName(), $foreignKey);

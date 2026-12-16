@@ -94,14 +94,14 @@
 						throw new \Inlm\SchemaGenerator\InvalidStateException('Definition must be array.');
 					}
 
-					$definition['indexes'][$indexName] = [
+					$definition['indexes'][(string) $indexName] = [
 						'type' => $index->getType(),
 						'columns' => $indexColumns,
 					];
 				}
 
 				foreach ($table->getForeignKeys() as $foreignKey) {
-					$foreignKeyName = $foreignKey->getName();
+					$foreignKeyName = (string) $foreignKey->getName();
 
 					if (isset($_foreignKeys[$foreignKeyName])) {
 						throw new DuplicatedException("Duplicated foreign key '$foreignKeyName' in table '$tableName'.");

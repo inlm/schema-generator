@@ -55,7 +55,7 @@
 		 */
 		public function save(Configuration $configuration)
 		{
-			$content = Neon::encode(ConfigurationSerializer::serialize($configuration), Neon::BLOCK);
+			$content = Neon::encode(ConfigurationSerializer::serialize($configuration), blockMode: true);
 			FileSystem::write($this->file, "# DON'T EDIT THIS FILE!\n\n" . rtrim($content) . "\n", NULL);
 		}
 	}

@@ -452,7 +452,7 @@
 		 */
 		protected function hasPrimaryIndex($tableName)
 		{
-			return isset($this->indexes[$tableName][NULL]);
+			return isset($this->indexes[$tableName]['']);
 		}
 
 
@@ -496,13 +496,15 @@
 				$indexName = $type !== SqlSchema\Index::TYPE_PRIMARY ? $this->formatIndexName($columns) : NULL;
 			}
 
-			if (isset($this->indexes[$tableName][$indexName])) {
-				$this->indexes[$tableName][$indexName]->checkCompatibility($type, $columns);
+			$indexKey = (string) $indexName;
+
+			if (isset($this->indexes[$tableName][$indexKey])) {
+				$this->indexes[$tableName][$indexKey]->checkCompatibility($type, $columns);
 				return;
 			}
 
 			$table = $this->getTableDefinition($tableName);
-			$this->indexes[$tableName][$indexName] = new GeneratorIndex($tableName, $table->addIndex($indexName, $columns, $type));
+			$this->indexes[$tableName][$indexKey] = new GeneratorIndex($tableName, $table->addIndex($indexName, $columns, $type));
 		}
 
 
