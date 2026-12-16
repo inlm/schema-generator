@@ -50,7 +50,7 @@
 						],
 					],
 					'indexes' => [
-						NULL => [
+						'' => [
 							'type' => 'PRIMARY',
 							'columns' => [
 								[
@@ -114,7 +114,7 @@
 						],
 					],
 					'indexes' => [
-						NULL => [
+						'' => [
 							'type' => 'PRIMARY',
 							'columns' => [
 								[
@@ -155,7 +155,7 @@
 						],
 					],
 					'indexes' => [
-						NULL => [
+						'' => [
 							'type' => 'PRIMARY',
 							'columns' => [
 								[
@@ -210,7 +210,7 @@
 						],
 					],
 					'indexes' => [
-						NULL => [
+						'' => [
 							'type' => 'PRIMARY',
 							'columns' => [
 								[

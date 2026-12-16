@@ -94,7 +94,7 @@
 						throw new \Inlm\SchemaGenerator\InvalidStateException('Definition must be array.');
 					}
 
-					$definition['indexes'][$indexName] = [
+					$definition['indexes'][(string) $indexName] = [
 						'type' => $index->getType(),
 						'columns' => $indexColumns,
 					];
@@ -115,7 +115,7 @@
 						throw new \Inlm\SchemaGenerator\InvalidStateException('Definition must be array.');
 					}
 
-					$definition['foreignKeys'][$foreignKeyName] = [
+					$definition['foreignKeys'][(string) $foreignKeyName] = [
 						'columns' => $foreignKey->getColumns(),
 						'targetTable' => $foreignKey->getTargetTable(),
 						'targetColumns' => $foreignKey->getTargetColumns(),
