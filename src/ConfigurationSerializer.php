@@ -101,7 +101,7 @@
 				}
 
 				foreach ($table->getForeignKeys() as $foreignKey) {
-					$foreignKeyName = $foreignKey->getName();
+					$foreignKeyName = (string) $foreignKey->getName();
 
 					if (isset($_foreignKeys[$foreignKeyName])) {
 						throw new DuplicatedException("Duplicated foreign key '$foreignKeyName' in table '$tableName'.");
@@ -115,7 +115,7 @@
 						throw new \Inlm\SchemaGenerator\InvalidStateException('Definition must be array.');
 					}
 
-					$definition['foreignKeys'][(string) $foreignKeyName] = [
+					$definition['foreignKeys'][$foreignKeyName] = [
 						'columns' => $foreignKey->getColumns(),
 						'targetTable' => $foreignKey->getTargetTable(),
 						'targetColumns' => $foreignKey->getTargetColumns(),

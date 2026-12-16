@@ -452,7 +452,7 @@
 		 */
 		protected function hasPrimaryIndex($tableName)
 		{
-			return isset($this->indexes[$tableName][NULL]);
+			return isset($this->indexes[$tableName]['']);
 		}
 
 
